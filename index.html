@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamSolutions - Premium Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        .blur-content { filter: blur(4px); user-select: none; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-red-700 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                    <span class="font-bold text-xl tracking-wide">ExamSolutions</span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#" class="hover:text-red-200 transition">Home</a>
+                    <a href="#latest" class="hover:text-red-200 transition">Latest Answers</a>
+                    <div id="status-indicator" class="bg-red-900 px-3 py-1 rounded-full text-xs flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-gray-400"></div> Guest
+                    </div>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-red-800">
+            <a href="#" class="block px-4 py-2 hover:bg-red-900">Home</a>
+            <a href="#latest" class="block px-4 py-2 hover:bg-red-900">Latest Answers</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-white border-b border-gray-200 relative overflow-hidden">
+        <div class="absolute inset-0 bg-red-50 opacity-50 pattern-grid-lg"></div>
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                Premium <span class="text-red-600">Exam Solutions</span>
+            </h1>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
+                Secure, verified, and instant answers for WAEC, NECO, and JAMB. 
+                <br><span class="font-semibold text-red-600">Payment required for full access.</span>
+            </p>
+            
+            <!-- Call to Action / Status Banner -->
+            <div id="hero-cta" class="flex flex-col items-center justify-center">
+                <button onclick="openPaymentModal()" class="bg-red-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-red-700 transition transform hover:-translate-y-1">
+                    <i class="fa-solid fa-lock mr-2"></i> Unlock Answers Now
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full" id="latest">
+        
+        <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 border-l-4 border-red-600 pl-3">Latest Posts</h2>
+            <div class="text-sm text-gray-500 animate-pulse">
+                <i class="fa-solid fa-circle text-red-500 text-[10px] mr-1"></i> Live Feed
+            </div>
+        </div>
+
+        <!-- Answers Grid -->
+        <div id="answers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cards are injected via JS -->
+        </div>
+
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-fade-in-up">
+            <div class="bg-gray-900 p-6 text-white flex justify-between items-center">
+                <h3 class="text-xl font-bold">Premium Access</h3>
+                <button onclick="closePaymentModal()" class="hover:text-red-400 transition">
+                    <i class="fa-solid fa-xmark text-2xl"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-6">
+                <div class="text-center">
+                    <p class="text-gray-600 mb-4">To view verified answers, please transfer the access fee to the account below:</p>
+                    <div class="bg-red-50 border border-red-100 rounded-xl p-4">
+                        <p class="text-sm text-gray-500 uppercase tracking-wide font-semibold">Bank Details</p>
+                        <p class="text-xl font-bold text-gray-800 mt-1" id="display-bank-name">Loading...</p>
+                        <p class="text-2xl font-mono font-bold text-red-600 tracking-wider my-2" id="display-acct-num">0000000000</p>
+                        <p class="text-gray-700 font-medium" id="display-acct-name">Loading...</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <a id="whatsapp-link" href="#" target="_blank" class="flex items-center justify-center gap-2 w-full border border-green-500 text-green-600 font-semibold py-3 rounded-lg hover:bg-green-50 transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Chat Admin on WhatsApp
+                    </a>
+                    <button id="confirm-payment-btn" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg shadow-md transition">
+                        I've Made The Payment
+                    </button>
+                </div>
+                <p class="text-xs text-center text-gray-400">Once you click the button above, please wait for admin approval.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel (Modal) -->
+    <div id="admin-panel" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-gray-800 px-6 py-4 flex justify-between items-center">
+                <h3 class="text-white font-bold text-lg"><i class="fa-solid fa-user-secret mr-2"></i>Admin Dashboard</h3>
+                <button id="close-admin" class="text-gray-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="flex border-b border-gray-200">
+                <button onclick="switchAdminTab('content')" id="tab-content" class="flex-1 py-3 text-center font-semibold text-red-600 border-b-2 border-red-600 bg-red-50">Content</button>
+                <button onclick="switchAdminTab('payments')" id="tab-payments" class="flex-1 py-3 text-center font-semibold text-gray-500 hover:bg-gray-50">Payments <span id="pending-count" class="bg-red-600 text-white text-xs px-2 py-0.5 rounded-full hidden">0</span></button>
+                <button onclick="switchAdminTab('settings')" id="tab-settings" class="flex-1 py-3 text-center font-semibold text-gray-500 hover:bg-gray-50">Settings</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-6">
+                
+                <!-- Tab: Post Content -->
+                <div id="admin-tab-content" class="space-y-4">
+                    <h4 class="font-bold text-gray-700">Post New Answer</h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 mb-1">Exam Type</label>
+                            <select id="admin-exam-type" class="w-full border-gray-300 rounded border p-2 text-sm">
+                                <option value="WAEC">WAEC</option>
+                                <option value="NECO">NECO</option>
+                                <option value="JAMB">JAMB</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 mb-1">Subject</label>
+                            <input type="text" id="admin-subject" class="w-full border-gray-300 rounded border p-2 text-sm" placeholder="e.g. Mathematics">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 mb-1">Answer Content</label>
+                        <textarea id="admin-content" rows="3" class="w-full border-gray-300 rounded border p-2 text-sm" placeholder="Paste content here..."></textarea>
+                    </div>
+                    <button id="post-answer-btn" class="w-full bg-gray-800 text-white py-2 rounded hover:bg-black transition">Post</button>
+                </div>
+
+                <!-- Tab: Payments -->
+                <div id="admin-tab-payments" class="hidden space-y-4">
+                    <h4 class="font-bold text-gray-700">Payment Requests</h4>
+                    <div id="payment-requests-list" class="space-y-2">
+                        <!-- Requests injected here -->
+                        <p class="text-gray-400 text-sm italic text-center py-4">No pending requests.</p>
+                    </div>
+                </div>
+
+                <!-- Tab: Settings -->
+                <div id="admin-tab-settings" class="hidden space-y-4">
+                    <h4 class="font-bold text-gray-700">Account & Contact Details</h4>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500">Bank Name</label>
+                        <input id="set-bank-name" type="text" class="w-full border p-2 rounded text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500">Account Number</label>
+                        <input id="set-acct-num" type="text" class="w-full border p-2 rounded text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500">Account Name</label>
+                        <input id="set-acct-name" type="text" class="w-full border p-2 rounded text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500">WhatsApp Number (International format)</label>
+                        <input id="set-whatsapp" type="text" class="w-full border p-2 rounded text-sm" placeholder="2348012345678">
+                    </div>
+                    <button onclick="saveAdminSettings()" class="bg-green-600 text-white px-4 py-2 rounded text-sm hover:bg-green-700">Save Changes</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a id="floating-whatsapp" href="#" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:bg-green-600 transition z-40 flex items-center justify-center transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-4">
+            <p class="text-gray-500 text-sm">
+                Disclaimer: This content is for educational purposes only.
+            </p>
+            <!-- The Secret Trigger -->
+            <div class="border-t border-gray-800 pt-4 mt-4">
+                <p class="text-xs text-gray-700 select-none cursor-default hover:text-gray-600 transition duration-1000" id="secret-trigger">
+                    &copy; 2025 All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
